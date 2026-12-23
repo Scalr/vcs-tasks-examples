@@ -77,6 +77,8 @@ Each example includes:
 - **Scalr CLI** install and `create-vcs-task` usage
 - **Secrets** for `SCALR_HOSTNAME` and `SCALR_TOKEN` (names may vary by platform)
 
+If you change the Scalr CLI or OpenTofu version in a download URL, also change the SHA-256 hash below it. Take the hash of the `linux_amd64.zip` file from the `SHA256SUMS` file of the release.
+
 ## Quick start (GitHub Actions)
 
 1. Copy [.github/workflows/scalr-vcs-task.yml](.github/workflows/scalr-vcs-task.yml) into your repo (or adapt it).
@@ -105,7 +107,7 @@ Other platforms: open the corresponding file above and follow the comments for s
 | **Authentication failed** | Invalid/expired token or wrong hostname | Verify `SCALR_HOSTNAME` and `SCALR_TOKEN` in CI secrets |
 | **Invalid parameters** | Wrong SHA length or repo format | Use 40-char SHA and correct `repository-id` for your VCS |
 
-**Debug:** Run `scalr --verbose create-vcs-task ...` and ensure CLI version ≥ 0.17.0 (`scalr -version`). If you change the CLI or OpenTofu version in an example, also change the SHA-256 hash below the download URL; it is in the `SHA256SUMS` file of the release.
+**Debug:** Run `scalr --verbose create-vcs-task ...` and ensure CLI version ≥ 0.17.0 (`scalr -version`).
 
 ## References
 
