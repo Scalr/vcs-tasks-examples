@@ -105,7 +105,7 @@ Other platforms: open the corresponding file above and follow the comments for s
 | **Authentication failed** | Invalid/expired token or wrong hostname | Verify `SCALR_HOSTNAME` and `SCALR_TOKEN` in CI secrets |
 | **Invalid parameters** | Wrong SHA length or repo format | Use 40-char SHA and correct `repository-id` for your VCS |
 
-**Debug:** Run `scalr --verbose create-vcs-task ...` and ensure CLI version ≥ 0.17.0 (`scalr -version`).
+**Debug:** Run `scalr --verbose create-vcs-task ...` and ensure CLI version ≥ 0.17.0 (`scalr -version`). If you change the CLI or OpenTofu version in an example, also change the SHA-256 hash below the download URL; it is in the `SHA256SUMS` file of the release.
 
 ## References
 

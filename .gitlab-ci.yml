@@ -40,12 +40,12 @@ scalr-vcs-task:
   before_script:
     - apt-get update -qq && apt-get install -y -qq curl
     - |
-      curl -sL "https://github.com/Scalr/scalr-cli/releases/download/v0.17.6/scalr-cli_0.17.6_linux_amd64.zip" -o scalr-cli.zip
+      curl -fsSL "https://github.com/Scalr/scalr-cli/releases/download/v0.17.6/scalr-cli_0.17.6_linux_amd64.zip" -o scalr-cli.zip
+      echo "81d6122382a1205fbe71cde30914d10ce493353122fae67b87bd1adb41bc0bec  scalr-cli.zip" | sha256sum -c - || exit 1
       unzip scalr-cli.zip
       mv scalr /usr/local/bin/
       scalr -version
     - export SCALR_HOSTNAME="${SCALR_HOSTNAME}"
-    - export SCALR_TOKEN="${SCALR_TOKEN}"
   script:
     - |
       if [ -z "${SCALR_HOSTNAME}" ] || [ -z "${SCALR_TOKEN}" ]; then

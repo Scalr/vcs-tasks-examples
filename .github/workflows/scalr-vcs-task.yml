@@ -15,6 +15,9 @@ on:
   pull_request:
     branches: [main]
 
+permissions:
+  contents: read
+
 env:
   # Use your GitHub org/repo (e.g. myorg/infrastructure-repo)
   REPOSITORY_ID: ${{ github.repository }}
@@ -25,13 +28,14 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
         with:
           fetch-depth: 0
 
       - name: Install OpenTofu
         run: |
-          curl -sL "https://github.com/opentofu/opentofu/releases/download/v1.11.4/tofu_1.11.4_linux_amd64.zip" -o tofu.zip
+          curl -fsSL "https://github.com/opentofu/opentofu/releases/download/v1.11.4/tofu_1.11.4_linux_amd64.zip" -o tofu.zip
+          echo "f3907e96b5a9f2fce311078ca273bcdf1e13980dac150b2549932c26b515c61b  tofu.zip" | sha256sum -c -
           unzip -o tofu.zip -d /tmp/tofu-install && sudo mv /tmp/tofu-install/tofu /usr/local/bin/ && tofu version
 
       - name: OpenTofu validate and fmt check
@@ -48,13 +52,14 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
         with:
           fetch-depth: 0
 
       - name: Install Scalr CLI
         run: |
-          curl -sL "https://github.com/Scalr/scalr-cli/releases/download/v0.17.6/scalr-cli_0.17.6_linux_amd64.zip" -o scalr-cli.zip
+          curl -fsSL "https://github.com/Scalr/scalr-cli/releases/download/v0.17.6/scalr-cli_0.17.6_linux_amd64.zip" -o scalr-cli.zip
+          echo "81d6122382a1205fbe71cde30914d10ce493353122fae67b87bd1adb41bc0bec  scalr-cli.zip" | sha256sum -c -
           unzip scalr-cli.zip
           sudo mv scalr /usr/local/bin/
           scalr -version
@@ -69,7 +74,6 @@ jobs:
             exit 1
           fi
           echo "SCALR_HOSTNAME=$SCALR_HOSTNAME" >> $GITHUB_ENV
-          echo "SCALR_TOKEN=$SCALR_TOKEN" >> $GITHUB_ENV
 
       - name: Create Scalr VCS Task
         env:
@@ -77,9 +81,9 @@ jobs:
           SCALR_TOKEN: ${{ secrets.SCALR_TOKEN }}
         run: |
           if ! scalr create-vcs-task \
-            --repository-id "${{ env.REPOSITORY_ID }}" \
+            --repository-id "$REPOSITORY_ID" \
             --branch "${GITHUB_REF#refs/heads/}" \
-            --commit-sha "${{ github.sha }}"; then
+            --commit-sha "$GITHUB_SHA"; then
             echo "Failed to create Scalr VCS task"
             exit 1
           fi
