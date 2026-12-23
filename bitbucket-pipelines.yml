@@ -22,13 +22,13 @@ definitions:
         name: Trigger Scalr VCS Task
         image: atlassian/default-image:4
         script:
-          - curl -sL "https://github.com/Scalr/scalr-cli/releases/download/v0.17.6/scalr-cli_0.17.6_linux_amd64.zip" -o scalr-cli.zip
+          - curl -fsSL "https://github.com/Scalr/scalr-cli/releases/download/v0.17.6/scalr-cli_0.17.6_linux_amd64.zip" -o scalr-cli.zip
+          - echo "81d6122382a1205fbe71cde30914d10ce493353122fae67b87bd1adb41bc0bec  scalr-cli.zip" | sha256sum -c -
           - unzip scalr-cli.zip
           - chmod +x scalr
           - ./scalr -version
           - |
             export SCALR_HOSTNAME="${SCALR_HOSTNAME}"
-            export SCALR_TOKEN="${SCALR_TOKEN}"
             if [ -z "${SCALR_HOSTNAME}" ] || [ -z "${SCALR_TOKEN}" ]; then
               echo "Error: Scalr CLI is not configured. Set SCALR_HOSTNAME and SCALR_TOKEN repository variables (Repository settings → Pipelines → Repository variables)"
               exit 1
