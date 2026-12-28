@@ -77,6 +77,8 @@ Each example includes:
 - **Scalr CLI** install and `create-vcs-task` usage
 - **Secrets** for `SCALR_HOSTNAME` and `SCALR_TOKEN` (names may vary by platform)
 
+If you change the Scalr CLI or OpenTofu version in a download URL, also change the SHA-256 hash below it. Take the hash of the `linux_amd64.zip` file from the `SHA256SUMS` file of the release.
+
 ## Quick start (GitHub Actions)
 
 1. Copy [.github/workflows/scalr-vcs-task.yml](.github/workflows/scalr-vcs-task.yml) into your repo (or adapt it).
